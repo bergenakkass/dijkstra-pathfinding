@@ -7,7 +7,6 @@
 int graph[MAX][MAX];
 int n;
 
-// 1. Grafı dosyadan oku (ESKİ HALİNE GERİ GETİRDİK)
 void loadGraph(const char *filename) {
     FILE *fp = fopen(filename, "r");
     if (!fp) {
@@ -24,7 +23,6 @@ void loadGraph(const char *filename) {
     fclose(fp);
 }
 
-// 2. Grafı ekrana yazdır
 void printGraph() {
     printf("\n--- GRAPH ---\n");
     for (int i = 0; i < n; i++) {
@@ -35,7 +33,6 @@ void printGraph() {
     }
 }
 
-// 3. En küçük mesafeyi bul
 int minDistance(int dist[], int visited[]) {
     int min = INT_MAX, index = -1;
 
@@ -48,7 +45,6 @@ int minDistance(int dist[], int visited[]) {
     return index;
 }
 
-// 4. Yolu yazdır
 void printPath(int parent[], int j) {
     if (parent[j] == -1)
         return;
@@ -57,7 +53,6 @@ void printPath(int parent[], int j) {
     printf("%d -> ", j);
 }
 
-// 5. Dijkstra
 void dijkstra(int start, int end) {
     int dist[MAX];
     int visited[MAX] = {0};
@@ -98,7 +93,6 @@ void dijkstra(int start, int end) {
     printf("END\n");
 }
 
-// 6. Menü
 void menu() {
     int choice, start, end;
 
@@ -135,9 +129,7 @@ void menu() {
     }
 }
 
-// 7. MAIN EN ALTTA OLMALI
 int main() {
-    // Sadece "graph.txt" yazmamız yeterli çünkü artık terminalde doğru klasördesin
     loadGraph("graph.txt"); 
     menu();
     return 0;
